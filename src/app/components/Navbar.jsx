@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
-  const isLoggedIn = false; // Change to true after integrating NextAuth
+  // ✅ Get user session from NextAuth
+  const { data: session, status } = useSession();
+  const isLoggedIn = status === "authenticated";
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
@@ -25,22 +28,22 @@ export default function Navbar() {
           {/* Desktop Menu */}
           <div className="hidden md:flex space-x-6 items-center">
             <Link href="/">
-              <span className="hover:text-blue-500 transition-colors cursor-pointer">
+              <span className="hover:text-blue-500 text-blue-800 transition-colors cursor-pointer">
                 Home
               </span>
             </Link>
-            <Link href="/blogs">
-              <span className="hover:text-blue-500 transition-colors cursor-pointer">
+            <Link href="/destinations">
+              <span className="hover:text-blue-500 text-blue-800 transition-colors cursor-pointer">
                 Destinations
               </span>
             </Link>
             <Link href="#about">
-              <span className="hover:text-blue-500 transition-colors cursor-pointer">
+              <span className="hover:text-blue-500 text-blue-800 transition-colors cursor-pointer">
                 About
               </span>
             </Link>
             <Link href="#contact">
-              <span className="hover:text-blue-500 transition-colors cursor-pointer">
+              <span className="hover:text-blue-500 text-blue-800 transition-colors cursor-pointer">
                 Contact
               </span>
             </Link>
@@ -48,12 +51,12 @@ export default function Navbar() {
             {!isLoggedIn ? (
               <>
                 <Link href="/login">
-                  <span className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-400 transition-colors cursor-pointer">
+                  <span className="px-4 py-2 bg-blue-500 text-blue-800 text-white rounded-md hover:bg-blue-400 transition-colors cursor-pointer">
                     Login
                   </span>
                 </Link>
                 <Link href="/register">
-                  <span className="px-4 py-2 border border-blue-500 text-blue-500 rounded-md hover:bg-blue-50 transition-colors cursor-pointer">
+                  <span className="px-4 py-2 border  border-blue-500 text-blue-800 rounded-md hover:bg-blue-50 transition-colors cursor-pointer">
                     Register
                   </span>
                 </Link>
@@ -62,9 +65,9 @@ export default function Navbar() {
               <div className="relative">
                 <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center space-x-2 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-400 transition-colors"
+                  className="flex items-center space-x-2 px-4 py-2 bg-blue-500 text-blue-800 rounded-md hover:bg-blue-400 transition-colors"
                 >
-                  <span>User Name</span>
+                  <span>{session.user.name || "User"}</span>
                   <svg
                     className={`w-4 h-4 transform transition-transform ${
                       userMenuOpen ? "rotate-180" : ""
@@ -85,16 +88,19 @@ export default function Navbar() {
                 {userMenuOpen && (
                   <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2 z-20">
                     <Link href="/add-blog">
-                      <span className="block px-4 py-2 hover:bg-gray-100 transition-colors cursor-pointer">
+                      <span className="block px-4 py-2 text-blue-800 hover:bg-gray-100 transition-colors cursor-pointer">
                         Add Blog
                       </span>
                     </Link>
                     <Link href="/manage-blogs">
-                      <span className="block px-4 py-2 hover:bg-gray-100 transition-colors cursor-pointer">
+                      <span className="block px-4 py-2 text-blue-800 hover:bg-gray-100 transition-colors cursor-pointer">
                         Manage Blogs
                       </span>
                     </Link>
-                    <span className="block px-4 py-2 hover:bg-gray-100 transition-colors cursor-pointer">
+                    <span
+                      onClick={() => signOut({ callbackUrl: "/" })}
+                      className="block px-4 py-2 text-blue-800 hover:bg-gray-100 transition-colors cursor-pointer"
+                    >
                       Logout
                     </span>
                   </div>
@@ -107,7 +113,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="text-gray-700 hover:text-blue-500 focus:outline-none"
+              className="text-blue-800 hover:text-blue-500 focus:outline-none"
             >
               <svg
                 className="w-6 h-6"
@@ -140,38 +146,48 @@ export default function Navbar() {
       {menuOpen && (
         <div className="md:hidden bg-white shadow-lg">
           <Link href="/">
-            <span className="block px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
+            <span className="block text-blue-800 px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
               Home
             </span>
           </Link>
-          <Link href="/blogs">
-            <span className="block px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
+          <Link href="/destinations">
+            <span className="block text-blue-800 px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
               Destinations
             </span>
           </Link>
           <Link href="#about">
-            <span className="block px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
+            <span className="block text-blue-800 px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
               About
             </span>
           </Link>
           <Link href="#contact">
-            <span className="block px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
+            <span className="block text-blue-800 px-6 py-3 hover:bg-gray-100 transition-colors cursor-pointer">
               Contact
             </span>
           </Link>
+
           {!isLoggedIn && (
             <>
               <Link href="/login">
-                <span className="block px-6 py-3 bg-blue-500 text-white rounded-md mx-4 my-2 text-center hover:bg-blue-400 transition-colors cursor-pointer">
+                <span className="block  px-6 py-3 bg-blue-500 text-blue-800 rounded-md mx-4 my-2 text-center hover:bg-blue-400 transition-colors cursor-pointer">
                   Login
                 </span>
               </Link>
               <Link href="/register">
-                <span className="block px-6 py-3 border border-blue-500 text-blue-500 rounded-md mx-4 my-2 text-center hover:bg-blue-50 transition-colors cursor-pointer">
+                <span className="block px-6 py-3 border border-blue-500 text-blue-800 rounded-md mx-4 my-2 text-center hover:bg-blue-50 transition-colors cursor-pointer">
                   Register
                 </span>
               </Link>
             </>
+          )}
+
+          {isLoggedIn && (
+            <span
+              onClick={() => signOut({ callbackUrl: "/" })}
+              className="block px-6 py-3 bg-red-500 text-blue-800 rounded-md mx-4 my-2 text-center hover:bg-red-600 transition-colors cursor-pointer"
+            >
+              Logout
+            </span>
           )}
         </div>
       )}

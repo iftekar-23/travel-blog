@@ -3,15 +3,16 @@ import Destinations from "./components/Destinations";
 import Categories from "./components/Categories";
 import FeaturedBlogs from "./components/FeaturedBlogs";
 import CTA from "./components/CTA";
+import Link from "next/link";
 
 export default function HomePage() {
   return (
     <>
-      <div className="w-7xl mx-auto">
+      <div className="">
         <Hero />
         <Destinations />
         <Categories />
-        <FeaturedBlogs />
+       <Link href='/destinations'><FeaturedBlogs /></Link> 
         <CTA />
       </div>
     </>

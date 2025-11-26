@@ -2,7 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
-
+import Providers from "./providers"; 
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,14 +25,16 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
-        {/* Navbar will appear at the top on all pages */}
-        <Navbar />
+        {/* Wrap everything inside SessionProvider */}
+        <Providers>
+          <Navbar />
 
-        {/* Page content */}
-        <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            <div className="max-w-7xl mx-auto px-4">{children}</div>
+          </main>
 
-        {/* Footer will appear at the bottom on all pages */}
-        <Footer />
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
